@@ -1,0 +1,16 @@
+{
+	"2207.10820": "Mean Robust Optimization",
+	"2212.08260": "End-to-End Learning to Warm-Start for Real-Time Quadratic Optimization",
+	"2303.11188": "Learning Rationality in Potential Games",
+	"2305.19225": "Learning Decision-Focused Uncertainty Sets in Robust Optimization",
+	"2309.07835": "Learning to Warm-Start Fixed-Point Optimization Algorithms",
+	"2403.03331": "Verification of First-Order Methods for Parametric Quadratic Optimization",
+	"2404.13831": "Data-Driven Performance Guarantees for Classical and Learned Optimizers",
+	"2411.15717": "Learning Algorithm Hyperparameters for Fast Parametric Convex Optimization",
+	"2412.11330": "Exact Verification of First-Order Methods via Mixed-Integer Linear Programming",
+	"2504.08097": "Fast Online Distributionally Robust Optimization via Data Compression",
+	"2511.17834": "Data-Driven Analysis of First-Order Methods via Distributionally Robust Optimization",
+	"2602.01476": "Conformal Prediction for Early Stopping in Mixed Integer Optimization",
+	"2605.28674": "Disjunctive Sum of Squares",
+	"2610.26743": "FOMTools: Development and AI-Assisted Code Generation for First-Order Methods"
+}
