@@ -1,13 +1,12 @@
 # OptDemos
 
-[Open the interactive gallery](https://pu-shd.github.io/optdemos/)
+[The science of better decisions](https://pu-shd.github.io/optdemos/) is a collection of 18 interactive demonstrations for science and engineering writers covering optimization research by the Stellato Group and its collaborators.
 
-Explore 18 Stellato Group research projects with small browser experiments. Start with
-[two overlapping spotlights](https://pu-shd.github.io/optdemos/#demo/fomtools),
-[the cost of accuracy](https://pu-shd.github.io/optdemos/#demo/rand_nla_fom)
-or [measurements from generated solvers](https://pu-shd.github.io/optdemos/#demo/fomtools_experiments).
+- [Where should a rural clinic go?](https://pu-shd.github.io/optdemos/#demo/mro_experiments) Compare a shorter average journey with the longest trip any household would face.
+- [What does “162× faster” mean?](https://pu-shd.github.io/optdemos/#demo/fomtools_experiments) Read the benchmark alongside its range and the baseline used for comparison.
+- [When should a food bank stop planning?](https://pu-shd.github.io/optdemos/#demo/conformal_mip) Account for time spent searching for a better route as well as time spent on the road.
 
-This independent educational site covers public non-forks. Each experiment explains the connection to its research and links to a reviewed file. Only the timing comparison uses recorded measurements. All other examples use synthetic inputs and simplified models. See the [source map and refresh policy](docs/upstream.md).
+This independent guide covers public non-forks. Each demonstration includes a comparison, a research summary, modeling limits, an interview question and primary sources. The FOMTools benchmark uses the authors’ measurements. The other scenarios are illustrations with synthetic inputs. Cite the original studies for research findings. See the [source map and refresh policy](docs/upstream.md).
 
 ## Local setup
 
@@ -20,7 +19,7 @@ npm run check
 npm run dev
 ```
 
-On a fresh Ubuntu system use `npx playwright install --with-deps chromium webkit` instead for the browser installation step. Open the URL printed by Vite. Use `npm run format` to rewrite formatting. The check runs Biome lint and formatting checks, TypeScript, Node model tests, the production build and Playwright on desktop Chromium and phone-sized WebKit. Browser tests use port 4173. The checked-in lockfile pins npm packages.
+On a fresh Ubuntu system use `npx playwright install --with-deps chromium webkit` instead for the browser installation step. Open the URL printed by Vite. Use `npm run format` to rewrite formatting. The check runs Biome lint and formatting checks, TypeScript, Node model tests, the production build and Playwright on desktop Chromium and phone-sized WebKit. Browser tests use port 4173. Stop other Vite preview processes in this checkout before testing because Vite locks the project during preview. The checked-in lockfile pins npm packages.
 
 ## Deployment
 
