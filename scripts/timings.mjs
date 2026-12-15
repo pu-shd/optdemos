@@ -6,6 +6,14 @@ export function parseTimings(text) {
 		rows.length !== 8
 	)
 		throw Error("Review new timing format");
+	const columns = header.split(",");
+	if (
+		columns[8] !== "speedup_total" ||
+		columns[13] !== "reps" ||
+		columns[18] !== "speedup_total_min" ||
+		columns[19] !== "speedup_total_max"
+	)
+		throw Error("Review speedup columns");
 	const keys = [
 		"lasso/fista",
 		"lasso/ista",
@@ -26,6 +34,11 @@ export function parseTimings(text) {
 			!times.every((x) => Number.isFinite(x) && x > 0)
 		)
 			throw Error(`Unexpected timing for ${key}`);
-		return { key, times };
+		const low = Number(parts[18]),
+			median = Number(parts[8]),
+			high = Number(parts[19]);
+		if (!(0 < low && low <= median && median <= high && Number.isFinite(high)))
+			throw Error("Invalid speedup range");
+		return { key, times, low, median, high };
 	});
 }

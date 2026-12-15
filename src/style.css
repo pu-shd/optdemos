@@ -162,6 +162,25 @@ p {
 	color: #51615d;
 	font-weight: 490;
 }
+.sources p {
+	color: #173d35;
+	font-size: 18px;
+	line-height: 1.5;
+	font-weight: 620;
+	margin: 12px 0 24px;
+	border-bottom: 1px solid #bad3c5;
+	padding-bottom: 23px;
+}
+.sources a {
+	display: block;
+	color: var(--green);
+	overflow-wrap: anywhere;
+	font-size: 15px;
+	font-weight: 690;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	margin-top: 14px;
+}
 .intro p {
 	color: #d2e4dc;
 	font-size: clamp(16px, 1.29vw, 19px);
@@ -254,7 +273,7 @@ p {
 			box-shadow 0.2s;
 	}
 }
-#experiments {
+#demonstrations {
 	padding-top: 52px;
 }
 h2 {
@@ -473,6 +492,7 @@ select {
 	margin: 15px 0 0;
 }
 strong {
+	overflow-wrap: anywhere;
 	font-size: 21px;
 }
 .plot svg {
@@ -634,10 +654,10 @@ footer a:hover,
 	.maplabel {
 		font-size: 21px;
 	}
-	#experiments {
+	#demonstrations {
 		padding-top: 32px;
 	}
-	#experiments .titlebar {
+	#demonstrations .titlebar {
 		align-items: stretch;
 		flex-direction: column;
 		gap: 17px;
@@ -732,4 +752,76 @@ footer a:hover,
 	font-size: 13px;
 	text-anchor: middle;
 	font-weight: 600;
+}
+.intro h1 {
+	font-size: min(5.42vw, 76px);
+	letter-spacing: -0.052em;
+}
+.intro em {
+	font-size: 1.15em;
+	white-space: nowrap;
+}
+#compare {
+	border: 1px solid #ffffff65;
+	border-radius: 22px;
+	color: var(--lime);
+	padding: 10px 16px;
+	font-size: 14px;
+	line-height: 1.3;
+	margin-top: 18px;
+}
+#compare:hover {
+	background: #ffffff16;
+}
+.notes {
+	display: grid;
+	grid-template-columns: 1.8fr 1fr;
+	gap: 6%;
+	align-items: start;
+}
+.notes .context p {
+	font-size: 17px;
+}
+.notes h2 {
+	letter-spacing: -0.035em;
+}
+.sources {
+	background: #e7f1eb;
+	border-radius: 16px;
+	padding: 26px;
+	min-width: 0;
+}
+@media (max-width: 760px) {
+	.intro h1 {
+		font-size: min(10.4vw, 64px);
+	}
+	.notes {
+		display: block;
+	}
+	#compare {
+		margin-top: 12px;
+	}
+	#metrics div {
+		min-width: 0;
+	}
+	#metrics strong {
+		font-size: clamp(14px, 4vw, 18px);
+	}
+}
+@media (max-width: 365px) {
+	nav {
+		font-size: 12px;
+		gap: 8px;
+	}
+	.brand {
+		font-size: 18px;
+		gap: 4px;
+	}
+	.brand img {
+		width: 26px;
+	}
+	.cta {
+		font-size: 13px;
+		gap: 10px;
+	}
 }
