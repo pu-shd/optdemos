@@ -1,6 +1,6 @@
 # OptDemos
 
-[The science of better decisions](https://pu-shd.github.io/optdemos/) is a collection of 18 interactive demonstrations for science and engineering writers covering optimization research by the Stellato Group and its collaborators.
+[The Science of Better Decisions](https://pu-shd.github.io/optdemos/) offers interactive demonstrations of optimization research for science and engineering writers. Test assumptions, interpret results and find questions to ask the authors.
 
 - [Where should a rural clinic go?](https://pu-shd.github.io/optdemos/#demo/mro_experiments) Compare a shorter average journey with the longest trip any household would face.
 - [What does “162× faster” mean?](https://pu-shd.github.io/optdemos/#demo/fomtools_experiments) Read the benchmark alongside its range and the baseline used for comparison.

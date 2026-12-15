@@ -4,7 +4,7 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
 import { demos, type Demo } from "./models.ts";
-import { arrow, replay, landscape, artwork } from "./art.ts";
+
 import sources from "./sources.json";
 
 const root = document.querySelector("main") as HTMLElement;
@@ -17,21 +17,13 @@ let filter = "All",
 const groups = ["All", ...new Set(demos.map((d) => d.group))];
 function home() {
 	root.innerHTML = `<section class="hero">
- <div class="intro"><div class="eyebrow">18 interactive demonstrations</div>
- <h1>The science of <br><em>better decisions</em></h1>
- <p>Explore Stellato Group research in optimization. Test assumptions, interpret results and find questions to ask the authors.</p>
- <a href="#demonstrations" class="cta">Explore demonstrations ${arrow}</a></div>
- <div class="terrain">${landscape()}
- <button class="replay" id="replay">${replay} Replay</button></div>
+ <h1>The Science of <em>Better Decisions</em></h1>
+ <p>Test assumptions, interpret results and find questions to ask the authors</p>
  </section>
- <section id="demonstrations"><div class="titlebar"><h2>Demonstrations <sup>18</sup></h2>
+ <section id="demonstrations"><div class="titlebar"><h2>Interactive demonstrations <sup id="count"></sup></h2>
  <label class="search"><svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input type="search" id="query" placeholder="Search demonstrations" aria-label="Search demonstrations"></label></div>
- <div id="filters">${groups.map((g) => `<button>${g}</button>`).join("")}</div>
+ <div id="filters">${groups.map((g) => `<button data-theme="${g}">${g}</button>`).join("")}</div>
  <div class="grid" id="cards"></div><div role="status" class="sr" id="matches"></div></section>`;
-	el("replay").onclick = () => {
-		const trace = root.querySelector(".trace") as SVGElement;
-		trace.replaceWith(trace.cloneNode(true));
-	};
 	const search = el("query") as HTMLInputElement;
 	search.value = query;
 	const buttons = el("filters").querySelectorAll("button");
@@ -47,11 +39,12 @@ function home() {
 						.includes(query.toLowerCase().trim())
 				)
 					return "";
-				return `<a class="card" href="#demo/${d.repo}"><div class="art">${artwork(i)}
- <span class="num">${number(i)}</span><span class="open">${arrow}</span></div>
- <div class="copy"><div class="tag">${d.group}${measured(d) ? " · Benchmark data" : ""}</div><h3>${d.title}</h3><p>${d.summary}</p></div></a>`;
+				return `<a class="card" data-theme="${d.group}" href="#demo/${d.repo}">
+ <div class="tag"><span>${number(i)} / ${d.group}${measured(d) ? " · Benchmark data" : ""}</span><span aria-hidden="true">↗</span></div>
+ <h3>${d.title}</h3><p>${d.summary}</p></a>`;
 			})
 			.filter(Boolean);
+		el("count").textContent = String(cards.length);
 		el("cards").innerHTML =
 			cards.join("") ||
 			'<div class="empty">No matching demonstrations. <button id="clear">Clear filters</button></div>';
@@ -111,7 +104,7 @@ function detail(d: Demo) {
 	root.innerHTML = `<article><a class="back" href="#demonstrations">← All demonstrations</a>
  <div class="eyebrow">${number(i)} / ${d.group} · ${measured(d) ? "Benchmark data" : "Illustrative scenario"}</div><h1>${d.title}</h1>
  <p class="setup">${d.setup}</p>
- <div class="workbench"><section class="settings"><div class="titlebar"><h2>Try it</h2><button id="reset">${replay} Reset</button></div>
+ <div class="workbench"><section class="settings"><div class="titlebar"><h2>Try it</h2><button id="reset">Reset</button></div>
  ${d.controls.map(([name, min, max, start, , opts], j) => `<label for="c${j}">${name}<output for="c${j}" id="o${j}"></output></label>${opts ? `<select id="c${j}">${opts.map((opt, k) => `<option value="${k}">${opt}</option>`).join("")}</select>` : `<input id="c${j}" type="range" min="${min}" max="${max}" value="${start}">`}`).join("")}
  <button id="compare"></button><div id="metrics" aria-live="polite"></div><div id="cue"></div></section>
  <section class="plot"><div id="graph"></div><p aria-live="polite" id="insight"></p></section></div>
@@ -173,15 +166,14 @@ function about() {
  <h1>About OptDemos</h1><p>Optimization asks how to make the best choice within limits. A transit agency has a finite supply of electricity. A research team has a finite amount of computing time. What happens when they change what counts as “best”?</p>
  <h2>A guide for science and engineering writers</h2><p>Each interactive demonstration pairs a research question with a comparison you can run. Change a setting, read the chart and try the suggested alternative. Below it you’ll find the researchers’ approach, the limits of the comparison and a question to take into an interview.</p>
  <h2>What you can cite</h2><p>The <a href="#demo/fomtools_experiments">FOMTools benchmark</a> uses recorded timings and labels projections separately. The other demonstrations use invented data to explain methods. The scenarios and their results belong to this guide. For claims about the original work, follow the primary sources on each page.</p>
- <p>This independent guide covers all 18 public, non-fork repositories in the <a href="https://github.com/stellatogrp">Stellato Group collection</a> reviewed on December 15, 2026. Projects with recent activity and connections to other research appear first.</p>
- <p>The opening animation illustrates a search for a low point. Each line connects positions with equal cost. The steps get smaller as the search approaches the best fit.</p>
+ <p>This independent guide began with the public, non-fork repositories in the <a href="https://github.com/stellatogrp">Stellato Group collection</a> reviewed on December 15, 2026. Projects with recent activity and connections to other research appear first.</p>
  <h2>Keeping up with the research</h2><p>A weekly check flags changes on GitHub. The examples stay tied to reviewed revisions until someone checks the math, data and explanations and publishes an update.</p>
  <a href="https://github.com/pu-shd/optdemos">Site code and update process ↗</a></article>`;
 }
 function navigate() {
 	const hash = location.hash;
 	const demo = demos.find((d) => hash === `#demo/${d.repo}`);
-	document.title = "OptDemos — The science of better decisions";
+	document.title = "The Science of Better Decisions";
 	if (demo) detail(demo);
 	else if (hash === "#about") about();
 	else if (hash === "#main") {
