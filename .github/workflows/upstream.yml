@@ -1,0 +1,20 @@
+name: Review upstream changes
+on:
+  schedule:
+    - cron: "27 12 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.14.0
+      - run: npm run upstream
+        env:
+          GH_TOKEN: ${{ github.token }}

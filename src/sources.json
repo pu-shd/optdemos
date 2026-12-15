@@ -1,0 +1,74 @@
+{
+	"cvxro": {
+		"file": "cvxro/robust_problem.py",
+		"sha": "01719d8447473e87c6be53f449ff9662213adc30"
+	},
+	"lropt_experiments": {
+		"file": "newsvendor/news.py",
+		"sha": "b2e4762795884649190ee79b1d93245761bbaa15"
+	},
+	"mro_experiments": {
+		"file": "facility/facility.py",
+		"sha": "51d72c6871881cdca5ccc5d9760c116f06150331"
+	},
+	"online_mro": {
+		"file": "tests/test_clustering.py",
+		"sha": "bf400bd3ab7cba7a3e4b93b1bbb9ddee39a83b10"
+	},
+	"l2ws": {
+		"file": "l2ws/examples/quadcopter.py",
+		"sha": "8e3dff48ff50cac8afb526fdb50ddc44907032a4"
+	},
+	"l2ws_qp": {
+		"file": "examples/vehicle.py",
+		"sha": "2be2f26c67ca44169d61921ddfdf486b4f3a46eb"
+	},
+	"learning_algorithm_hyperparameters": {
+		"file": "lah/lah_gd_model.py",
+		"sha": "d1b56738b629a1299221f3faeca26f1552a877c2"
+	},
+	"data_driven_optimizer_guarantees": {
+		"file": "opt_guarantees/launcher.py",
+		"sha": "97a2366a965bdb4abd3e41fdfbdcbc904a6ac0cb"
+	},
+	"learning_rationality_in_potential_games": {
+		"file": "src/games/congestion.py",
+		"sha": "0c0adc1e057aef0a4e26c089c15785bad647de17"
+	},
+	"mip_algo_verify": {
+		"file": "experiments/MPC/MPC.py",
+		"sha": "056e8532eafa0795445ebbfb84ca4ec2e83b79d3"
+	},
+	"mip_fom_experiments": {
+		"file": "experiments/ISTA/ISTA_verifier.py",
+		"sha": "07804b2a9324745bef5a9108d0a0366dc93a0d66"
+	},
+	"sdp_algo_verify": {
+		"file": "algoverify/objectives/convergence_residual.py",
+		"sha": "e1629e2feede7b91114dd7151aa2c257a5962050"
+	},
+	"conformal_mip": {
+		"file": "cmippy/cp.py",
+		"sha": "4752340383de6dec98177aab77ce8115889cf299"
+	},
+	"DisjunctiveSOS.jl": {
+		"file": "src/verify.jl",
+		"sha": "fb893fc7d7f0e603657f50b3d76852030ee22153"
+	},
+	"fomtools": {
+		"file": "docs/tutorials/codegen/nnls.py",
+		"sha": "ce37021f1360bb06ca3baeefb13ce63c76c18c2c"
+	},
+	"fomtools_experiments": {
+		"file": "codegen_timings/timings.csv",
+		"sha": "c38169d9f0dbbce4632dded54f3d495243ffb95d"
+	},
+	"dro_pep": {
+		"file": "src/experiment_classes/simple_quad.py",
+		"sha": "f7a9b9aa505b40f7c7c1bb9bc3fc9eb826b959bf"
+	},
+	"rand_nla_fom": {
+		"file": "code/src/drs.py",
+		"sha": "009f7109da18faf3c99c10205f5c7ab5b862362b"
+	}
+}

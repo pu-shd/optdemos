@@ -1,0 +1,25 @@
+{
+	"name": "optdemos",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build --base=./",
+		"lint": "biome lint .",
+		"format": "biome format --write .",
+		"typecheck": "tsc --noEmit",
+		"test": "node --test tests/*.test.mjs",
+		"browser": "playwright test",
+		"check": "npm run lint && biome format . && npm run typecheck && npm test && npm run build && npm run browser",
+		"upstream": "node scripts/upstream.mjs"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@fontsource-variable/manrope": "5.3.2",
+		"@fontsource/instrument-serif": "5.3.1",
+		"@playwright/test": "1.66.0",
+		"@types/node": "24.19.5",
+		"typescript": "6.0.3",
+		"vite": "8.4.4"
+	}
+}
